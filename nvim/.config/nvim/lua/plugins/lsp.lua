@@ -8,7 +8,7 @@ vim.pack.add({
   "https://github.com/mrcjkb/rustaceanvim"
 })
 local keymap = vim.keymap
-vim.g.vimtex_view_method = 'skim'
+vim.g.vimtex_view_method = vim.fn.has("mac") == 1 and "skim" or "zathura"
 
 local treesitter_langs = {
   "c", "cpp", "java", "jsx", "javascript", "json", "lua", "markdown", "markdown_inline", "python", "rust", "go",
@@ -24,15 +24,15 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.lsp.enable({
-  "clangd",   -- sudo apt install clangd-18
-  "lua_ls",   -- brew install lua-language-server
-  "gopls",    -- brew install gopls
-  "pyright",  -- npm i -g pyright
-  "ruff",     -- uv tool install ruff@latest
-  -- "rust-analyzer", -- brew install rust-analyzer
-  "texlab",   -- brew install texlab
-  "tinymist", -- brew install tinymist
-  "jdtls"     -- brew install jdtls
+  "clangd",
+  "lua_ls",
+  "gopls",
+  "pyright",
+  "ruff",
+  -- "rust-analyzer", -- managed by rustaceanvim
+  "texlab",
+  "tinymist",
+  "jdtls"
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -62,12 +62,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 require("conform").setup({
   formatters_by_ft = {
-    java = { "google-java-format" }, -- brew install google-java-format
-    javascript = { "prettierd" },    -- brew install prettierd
+    javascript = { "prettierd" },
     javascriptreact = { "prettierd" },
     typescript = { "prettierd" },
     typescriptreact = { "prettierd" },
-    sql = { "pg_format" }, -- brew install pgformatter
   },
   format_on_save = {
     timeout_ms = 500,

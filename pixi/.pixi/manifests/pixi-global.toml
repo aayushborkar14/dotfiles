@@ -1,0 +1,43 @@
+version = 1
+
+[envs.nvim]
+channels = ["conda-forge"]
+
+[envs.nvim.dependencies]
+# Editor
+nvim = ">=0.12"
+
+# CLI / System tools
+fd-find = "*"
+git = "*"
+lazygit = "*"
+ripgrep = "*"
+tree-sitter-cli = "*"
+yazi = "*"
+
+# LSPs
+clang = "*"
+clang-tools = "*"
+gopls = "*"
+jdtls = "*"
+lua-language-server = "*"
+pyright = "*"
+ruff = "*"
+rust-analyzer = "*"
+texlab = "*"
+tinymist = "*"
+
+# Formatters
+prettierd = "*"
+
+# DAPs
+debugpy = "*"
+lldb = "*"
+
+# Runtimes
+nodejs = "*"
+openjdk = "*"
+python = "*"
+
+[envs.nvim.exposed]
+nvim = "nvim"

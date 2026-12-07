@@ -9,7 +9,9 @@ o.wrap = false
 o.autoread = true
 o.cursorline = true
 o.smoothscroll = true
-o.shell = "fish"
+if vim.fn.executable("fish") == 1 then
+  o.shell = "fish"
+end
 o.wildmode = { "lastused", "full" }
 o.autocomplete = true
 o.completeopt = { "menu", "noinsert" }

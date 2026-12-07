@@ -1,37 +1,38 @@
 STOW     := stow
 PACKAGES := brew fish kitty nvim starship
+PIXI_BIN := $(HOME)/.pixi/bin/pixi
 
 .DEFAULT_GOAL := all
 
-CODELLDB_URL := https://github.com/vadimcn/codelldb/releases/latest/download/codelldb-darwin-arm64.vsix
-CODELLDB_DIR := $(HOME)/.local/share/codelldb
-
-all: link codelldb
-
-codelldb:
-	@tmp=$$(mktemp -d); \
-	curl -L $(CODELLDB_URL) -o $$tmp/codelldb.vsix; \
-	unzip -q $$tmp/codelldb.vsix -d $$tmp; \
-	rm -rf $(CODELLDB_DIR); \
-	mv $$tmp/extension $(CODELLDB_DIR); \
-	rm -rf $$tmp
+all: link pixi
 
 link:
 	$(STOW) $(PACKAGES)
+	$(STOW) --no-folding pixi
 
 unlink:
 	$(STOW) -D $(PACKAGES)
+	$(STOW) -D pixi
 
 restow:
 	$(STOW) -R $(PACKAGES)
+	$(STOW) -R --no-folding pixi
 
 adopt:
 	$(STOW) --adopt $(PACKAGES)
+	$(STOW) --adopt --no-folding pixi
 
 status:
 	$(STOW) -n $(PACKAGES)
+	$(STOW) -n --no-folding pixi
+
+pixi:
+	@if ! command -v pixi >/dev/null 2>&1 && [ ! -x "$(PIXI_BIN)" ]; then \
+		curl -fsSL https://pixi.sh/install.sh | PIXI_NO_PATH_UPDATE=1 sh; \
+	fi
+	@PIXI=$$(command -v pixi || echo "$(PIXI_BIN)"); \
+	"$$PIXI" global sync
 
 clean: unlink
 
-.PHONY: all link unlink restow adopt status clean
-
+.PHONY: all link unlink restow adopt status pixi clean

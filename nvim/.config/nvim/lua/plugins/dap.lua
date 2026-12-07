@@ -32,32 +32,26 @@ vim.keymap.set("n", "<leader>dp",
   function() require("dap-view").navigate({ count = -1, wrap = true, type = "views" }) end,
   { desc = "Goto previous DAP View" })
 
-require("dap").adapters["codelldb"] = {
-  type = "server",
-  host = "127.0.0.1",
-  port = "${port}",
-  executable = {
-    command = "codelldb",
-    args = {
-      "--port",
-      "${port}",
-    },
-  },
+require("dap").adapters.lldb = {
+  type = "executable",
+  command = "lldb-dap",
+  name = "lldb",
 }
 
 for _, lang in ipairs({ "c", "cpp" }) do
   require("dap").configurations[lang] = {
     {
-      type = "codelldb",
+      type = "lldb",
       request = "launch",
       name = "Launch file",
       program = function()
         return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
       end,
       cwd = "${workspaceFolder}",
+      stopOnEntry = false,
     },
     {
-      type = "codelldb",
+      type = "lldb",
       request = "attach",
       name = "Attach to process",
       pid = require("dap.utils").pick_process,
@@ -66,7 +60,8 @@ for _, lang in ipairs({ "c", "cpp" }) do
   }
 end
 
-require("dap-python").setup("debugpy-adapter")
+local nvim_env_python = vim.fn.fnamemodify(vim.v.progpath, ":h") .. "/python"
+require("dap-python").setup(vim.fn.executable(nvim_env_python) == 1 and nvim_env_python or "python3")
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "python",
   callback = function()

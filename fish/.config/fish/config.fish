@@ -1,6 +1,6 @@
+fish_add_path $HOME/.pixi/bin
 fish_add_path $HOME/.local/bin
 fish_add_path $HOME/go/bin
-fish_add_path $HOME/.local/share/codelldb/adapter
 
 zoxide init fish --cmd cd | source
 starship init fish | source
@@ -39,3 +39,6 @@ alias icat "kitten icat"
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/aayush/.local/bin" $PATH
