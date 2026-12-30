@@ -33,9 +33,6 @@ alias lt "eza --group --header --group-directories-first --tree --level 3 --hype
 alias ipy ipython
 bind \cs __ethp_commandline_toggle_sudo
 
-alias s "kitten ssh"
-alias icat "kitten icat"
-
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
